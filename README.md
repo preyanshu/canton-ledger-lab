@@ -6,6 +6,7 @@ A small Canton low-level lab that keeps the API shapes close at hand while leavi
 
 - JWT auth against the validator IdP
 - Party creation helpers
+- Ledger end lookup
 - Ledger API submit-and-wait request helpers
 - ACS query helpers
 - Token Standard factory request scaffolding
@@ -25,6 +26,13 @@ Set these environment variables for real calls:
 - `CANTON_LEDGER_BASE_URL`
 - `CANTON_ADMIN_BASE_URL`
 - `CANTON_USER_ID`
+- `CANTON_PARTY_HINT`
+- `CANTON_ACTIVE_AT_OFFSET`
+- `CANTON_FACTORY_CONTRACT_ID`
+- `CANTON_FACTORY_TEMPLATE_ID`
+- `CANTON_FACTORY_CHOICE`
+- `CANTON_FACTORY_CHOICE_ARGUMENT`
+- `CANTON_DISCLOSED_CONTRACTS_JSON`
 
 ## Notes
 

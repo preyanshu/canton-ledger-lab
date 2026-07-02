@@ -4,7 +4,6 @@ import {
   buildAcsPayload,
   buildCreatePartyPayload,
   buildFactoryExercisePayload,
-  buildSubmitAndWaitPayload
 } from "./canton-client.mjs";
 import { printJson } from "./http.mjs";
 import fs from "node:fs/promises";
@@ -57,6 +56,7 @@ async function main() {
       commands: [
         "auth",
         "party:create",
+        "ledger:end",
         "ledger:submit",
         "ledger:acs",
         "token:factory"
@@ -106,6 +106,12 @@ async function main() {
       request.userId = client.userId;
     }
     const result = await client.submitAndWait(request);
+    printJson(result);
+    return;
+  }
+
+  if (command === "ledger:end") {
+    const result = await client.ledgerEnd();
     printJson(result);
     return;
   }

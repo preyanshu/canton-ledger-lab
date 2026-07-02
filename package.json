@@ -9,6 +9,7 @@
     "docs": "node src/cli.mjs docs",
     "auth": "node src/cli.mjs auth",
     "party:create": "node src/cli.mjs party:create",
+    "ledger:end": "node src/cli.mjs ledger:end",
     "ledger:submit": "node src/cli.mjs ledger:submit",
     "ledger:acs": "node src/cli.mjs ledger:acs",
     "token:factory": "node src/cli.mjs token:factory"

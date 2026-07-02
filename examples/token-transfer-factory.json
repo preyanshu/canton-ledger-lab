@@ -1,0 +1,13 @@
+{
+  "contractId": "<factoryId>",
+  "templateId": "#splice-api-token-transfer-instruction-v1:Splice.Api.Token.TransferInstructionV1:TransferFactory",
+  "choice": "TransferFactory_Transfer",
+  "choiceArgument": {
+    "context": "<registry choiceContextData>",
+    "sender": "<sender party>",
+    "receiver": "<receiver party>",
+    "amount": "0.25",
+    "instrument": "<instrument id>",
+    "admin": "<instrument admin party>"
+  }
+}

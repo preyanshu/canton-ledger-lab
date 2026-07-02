@@ -190,6 +190,10 @@ export function buildSubmitTopologyPayload({ publicKey, signedTopologyTxs }) {
 }
 
 export function buildFactoryExercisePayload({
+  userId,
+  commandId,
+  actAs,
+  readAs = [],
   contractId,
   templateId,
   choice,
@@ -197,6 +201,10 @@ export function buildFactoryExercisePayload({
   disclosedContracts = []
 }) {
   return {
+    userId,
+    commandId,
+    actAs,
+    readAs,
     commands: [
       {
         ExerciseCommand: {

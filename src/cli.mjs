@@ -225,12 +225,17 @@ async function main() {
         ? JSON.parse(env("CANTON_DISCLOSED_CONTRACTS_JSON"))
         : []
     });
-    printJson(request);
+    const result = await client.submitAndWait(request);
+    printJson(result);
     return;
   }
 
   if (command === "token:factory") {
     const request = buildFactoryExercisePayload({
+      userId: env("CANTON_USER_ID", "ledger-api-user"),
+      commandId: flags.commandId ?? `factory-${Date.now()}`,
+      actAs: [flags.party ?? requireEnv("CANTON_PARTY_ID")],
+      readAs: env("CANTON_READ_AS_JSON") ? JSON.parse(env("CANTON_READ_AS_JSON")) : [],
       contractId: requireEnv("CANTON_FACTORY_CONTRACT_ID"),
       templateId: requireEnv("CANTON_FACTORY_TEMPLATE_ID"),
       choice: requireEnv("CANTON_FACTORY_CHOICE"),
@@ -239,7 +244,8 @@ async function main() {
         ? JSON.parse(env("CANTON_DISCLOSED_CONTRACTS_JSON"))
         : []
     });
-    printJson(request);
+    const result = await client.submitAndWait(request);
+    printJson(result);
     return;
   }
 

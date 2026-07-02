@@ -1,0 +1,16 @@
+{
+  "name": "touching-ledger-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A small Canton low-level API lab and docs-feedback companion.",
+  "scripts": {
+    "lab": "node src/cli.mjs",
+    "docs": "node src/cli.mjs docs",
+    "auth": "node src/cli.mjs auth",
+    "party:create": "node src/cli.mjs party:create",
+    "ledger:submit": "node src/cli.mjs ledger:submit",
+    "ledger:acs": "node src/cli.mjs ledger:acs",
+    "token:factory": "node src/cli.mjs token:factory"
+  }
+}

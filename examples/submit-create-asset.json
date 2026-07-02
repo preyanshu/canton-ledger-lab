@@ -1,0 +1,22 @@
+{
+  "commands": [
+    {
+      "CreateCommand": {
+        "createArguments": {
+          "issuer": "Alice",
+          "owner": "Alice",
+          "name": "Example Asset Name"
+        },
+        "templateId": "#json-tests:Main:Asset"
+      }
+    }
+  ],
+  "userId": "ledger-api-user",
+  "commandId": "example-app-create-1234",
+  "actAs": [
+    "Alice"
+  ],
+  "readAs": [
+    "Alice"
+  ]
+}

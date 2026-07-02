@@ -3,9 +3,12 @@ import {
   CantonClient,
   buildAcsPayload,
   buildAdminUserPayload,
+  buildHoldingAcsPayload,
   buildFactoryExercisePayload,
   buildGenerateTopologyPayload,
+  buildPreapprovalCreatePayload,
   buildSubmitTopologyPayload,
+  buildTransferAcceptExercisePayload,
 } from "./canton-client.mjs";
 import { printJson } from "./http.mjs";
 import fs from "node:fs/promises";
@@ -62,8 +65,11 @@ async function main() {
         "ledger:end",
         "ledger:submit",
         "ledger:acs",
+        "ledger:acs-holding",
         "admin:topology-generate",
         "admin:topology-submit",
+        "preapproval:create",
+        "token:accept",
         "token:factory"
       ],
       notes: [
@@ -145,6 +151,50 @@ async function main() {
     const payload = buildAcsPayload({ activeAtOffset });
     const result = await client.activeContracts(payload);
     printJson(result);
+    return;
+  }
+
+  if (command === "ledger:acs-holding") {
+    const payload = buildHoldingAcsPayload({
+      activeAtOffset: Number(flags.offset ?? requireEnv("CANTON_ACTIVE_AT_OFFSET")),
+      partyId: flags.party ?? requireEnv("CANTON_PARTY_ID"),
+      interfaceId: env("CANTON_HOLDING_INTERFACE_ID", "#splice-api-token-holding-v1:Splice.Api.Token.HoldingV1:Holding")
+    });
+    const result = await client.activeContracts(payload);
+    printJson(result);
+    return;
+  }
+
+  if (command === "preapproval:create") {
+    const request = buildPreapprovalCreatePayload({
+      userId: env("CANTON_USER_ID", "ledger-api-user"),
+      commandId: flags.commandId ?? `preapproval-${Date.now()}`,
+      partyId: flags.party ?? requireEnv("CANTON_PARTY_ID"),
+      synchronizerId: env("CANTON_SYNCHRONIZER_ID", "validator"),
+      templateId: env("CANTON_PREAPPROVAL_TEMPLATE_ID", "#splice-wallet:Splice.Wallet.TransferPreapproval:TransferPreapprovalProposal"),
+      createArguments: JSON.parse(requireEnv("CANTON_PREAPPROVAL_CREATE_ARGUMENTS_JSON")),
+      readAs: env("CANTON_READ_AS_JSON") ? JSON.parse(env("CANTON_READ_AS_JSON")) : [],
+      packageIdSelectionPreference: env("CANTON_PACKAGE_SELECTION_JSON")
+        ? JSON.parse(env("CANTON_PACKAGE_SELECTION_JSON"))
+        : []
+    });
+    printJson(request);
+    return;
+  }
+
+  if (command === "token:accept") {
+    const request = buildTransferAcceptExercisePayload({
+      contractId: requireEnv("CANTON_TRANSFER_CONTRACT_ID"),
+      templateId: env("CANTON_TRANSFER_TEMPLATE_ID", "#splice-api-token-transfer-instruction-v1:Splice.Api.Token.TransferInstructionV1:TransferInstruction"),
+      interfaceId: env("CANTON_TRANSFER_INTERFACE_ID", "#splice-api-token-transfer-instruction-v1:Splice.Api.Token.TransferInstructionV1:TransferInstruction"),
+      actorParty: flags.party ?? requireEnv("CANTON_PARTY_ID"),
+      choiceArgument: JSON.parse(requireEnv("CANTON_TRANSFER_ACCEPT_CHOICE_ARGUMENT_JSON")),
+      extraArgsContext: JSON.parse(requireEnv("CANTON_TRANSFER_ACCEPT_CONTEXT_JSON")),
+      disclosedContracts: env("CANTON_DISCLOSED_CONTRACTS_JSON")
+        ? JSON.parse(env("CANTON_DISCLOSED_CONTRACTS_JSON"))
+        : []
+    });
+    printJson(request);
     return;
   }
 

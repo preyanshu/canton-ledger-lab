@@ -1,0 +1,5 @@
+{
+  "party_hint": "<partyHint>",
+  "public_key": "<ed25519PublicKeyHex>",
+  "synchronizer": "validator"
+}

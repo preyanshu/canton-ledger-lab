@@ -7,6 +7,8 @@ I checked the current official Canton docs and your feedback is mostly direction
 - `POST /api/validator/v0/admin/users` with `{ "name": "..." }` works on this validator and returns a `party_id`.
 - `GET /api/ledger/v2/state/ledger-end` is the correct ledger-end method.
 - The participant has package bytes that contain `TransferPreapproval`, `Splice.Wallet.TransferPreapproval`, `Holding`, and `TransferInstruction`.
+- The workshop repo shows the useful distinction between `TransferPreapprovalProposal` and the final `TransferPreapproval` state.
+- The repo also confirms that incoming CC can appear as a `Splice.AmuletTransferInstruction:AmuletTransferInstruction`.
 - `v2` is the current JSON Ledger API version on Canton 3.x.
 - `submit-and-wait` requires `commandId`, `userId`, `actAs`, `readAs`, and `commands`.
 - Active contract queries use `activeAtOffset` and can be driven from the ledger end offset.
@@ -17,6 +19,7 @@ I checked the current official Canton docs and your feedback is mostly direction
 
 - The exact admin endpoint for allocating an internal party is not stated in the docs page I checked. Your `POST /v0/admin/users` result may be correct for that validator, but I would present it as "the working validator-specific endpoint" rather than a universal Canton REST path.
 - The `TransferPreapproval` blocker is believable, but the docs page itself does not prove the exact package-qualified template id or the required create arguments. That part should be described as an environment/package mismatch until you confirm the deployed package registry on DevNet.
+- The repo suggests that the CC receive path is a Token Standard transfer instruction flow, so the workshop should probably call that out explicitly instead of implying a legacy wallet-offer acceptance.
 
 ## Recommended Edit To Your Feedback
 

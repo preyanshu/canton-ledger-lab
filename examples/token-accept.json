@@ -1,0 +1,21 @@
+{
+  "userId": "<partyId>",
+  "commandId": "accept-example",
+  "actAs": ["<partyId>"],
+  "readAs": [],
+  "commands": [
+    {
+      "ExerciseCommand": {
+        "contractId": "<contractId>",
+        "templateId": "#splice-api-token-transfer-instruction-v1:Splice.Api.Token.TransferInstructionV1:TransferInstruction",
+        "interfaceId": "#splice-api-token-transfer-instruction-v1:Splice.Api.Token.TransferInstructionV1:TransferInstruction",
+        "choice": "TransferInstruction_Accept",
+        "choiceArgument": {
+          "extraArgs": {
+            "context": "<disclosedContextJson>"
+          }
+        }
+      }
+    }
+  ]
+}

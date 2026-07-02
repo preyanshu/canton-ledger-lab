@@ -1,0 +1,37 @@
+{
+  "eventFormat": {
+    "filtersByParty": {
+      "<partyId>": {
+        "cumulative": [
+          {
+            "identifierFilter": {
+              "InterfaceFilter": {
+                "value": {
+                  "interfaceId": "#splice-api-token-holding-v1:Splice.Api.Token.HoldingV1:Holding",
+                  "includeInterfaceView": true,
+                  "includeCreatedEventBlob": false
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "filtersForAnyParty": {
+      "cumulative": [
+        {
+          "identifierFilter": {
+            "WildcardFilter": {
+              "value": {
+                "includeCreatedEventBlob": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "verbose": true
+  },
+  "verbose": true,
+  "activeAtOffset": 0
+}

@@ -1,4 +1,5 @@
 import { requestJson } from "./http.mjs";
+import { randomUUID } from "node:crypto";
 
 function trimBaseUrl(baseUrl) {
   return baseUrl.replace(/\/$/, "");
@@ -117,6 +118,46 @@ export function buildAcsPayload({ activeAtOffset, verbose = false, includeCreate
   };
 }
 
+export function buildHoldingAcsPayload({ activeAtOffset, partyId, interfaceId, verbose = true }) {
+  return {
+    verbose,
+    activeAtOffset,
+    eventFormat: {
+      verbose,
+      filtersByParty: {
+        [partyId]: {
+          cumulative: [
+            {
+              identifierFilter: {
+                InterfaceFilter: {
+                  value: {
+                    interfaceId,
+                    includeInterfaceView: true,
+                    includeCreatedEventBlob: false
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      filtersForAnyParty: {
+        cumulative: [
+          {
+            identifierFilter: {
+              WildcardFilter: {
+                value: {
+                  includeCreatedEventBlob: false
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  };
+}
+
 export function buildAdminUserPayload({ name }) {
   return { name };
 }
@@ -151,6 +192,69 @@ export function buildFactoryExercisePayload({
           templateId,
           choice,
           choiceArgument
+        }
+      }
+    ],
+    disclosedContracts
+  };
+}
+
+export function buildPreapprovalCreatePayload({
+  userId,
+  commandId,
+  partyId,
+  synchronizerId,
+  templateId,
+  createArguments,
+  readAs = [],
+  packageIdSelectionPreference = []
+}) {
+  return {
+    userId,
+    commandId,
+    actAs: [partyId],
+    readAs,
+    synchronizerId,
+    verboseHashing: false,
+    packageIdSelectionPreference,
+    commands: [
+      {
+        CreateCommand: {
+          templateId,
+          createArguments
+        }
+      }
+    ]
+  };
+}
+
+export function buildTransferAcceptExercisePayload({
+  contractId,
+  templateId,
+  interfaceId,
+  actorParty,
+  choiceArgument,
+  extraArgsContext,
+  disclosedContracts = []
+}) {
+  return {
+    userId: actorParty,
+    commandId: `accept-${randomUUID()}`,
+    actAs: [actorParty],
+    readAs: [],
+    commands: [
+      {
+        ExerciseCommand: {
+          contractId,
+          templateId,
+          interfaceId,
+          choice: "TransferInstruction_Accept",
+          choiceArgument: {
+            extraArgs: {
+              context: extraArgsContext
+            },
+            ...choiceArgument
+          }
         }
       }
     ],

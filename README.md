@@ -8,9 +8,10 @@ A small Canton low-level lab that keeps the API shapes close at hand while leavi
 - Admin user / party allocation helpers
 - Ledger end lookup
 - Ledger API submit-and-wait request helpers
-- ACS query helpers
-- Admin topology generate / submit helpers
-- Token Standard factory request scaffolding
+- ACS query helpers, including a Holding-only filter
+- Admin topology generate / submit helpers for external parties
+- Preapproval proposal request scaffolding
+- Token Standard transfer acceptance / factory request scaffolding
 - A docs-feedback note that separates confirmed facts from assumptions
 
 ## Quick start
@@ -32,6 +33,18 @@ Set these environment variables for real calls:
 - `CANTON_TOPOLOGY_SYNCHRONIZER`
 - `CANTON_SIGNED_TOPOLOGY_TXS_JSON`
 - `CANTON_ACTIVE_AT_OFFSET`
+- `CANTON_PARTY_ID`
+- `CANTON_HOLDING_INTERFACE_ID`
+- `CANTON_SYNCHRONIZER_ID`
+- `CANTON_PREAPPROVAL_TEMPLATE_ID`
+- `CANTON_PREAPPROVAL_CREATE_ARGUMENTS_JSON`
+- `CANTON_READ_AS_JSON`
+- `CANTON_PACKAGE_SELECTION_JSON`
+- `CANTON_TRANSFER_CONTRACT_ID`
+- `CANTON_TRANSFER_TEMPLATE_ID`
+- `CANTON_TRANSFER_INTERFACE_ID`
+- `CANTON_TRANSFER_ACCEPT_CHOICE_ARGUMENT_JSON`
+- `CANTON_TRANSFER_ACCEPT_CONTEXT_JSON`
 - `CANTON_FACTORY_CONTRACT_ID`
 - `CANTON_FACTORY_TEMPLATE_ID`
 - `CANTON_FACTORY_CHOICE`
@@ -48,3 +61,5 @@ Live validator notes discovered while wiring the flow:
 - `POST /api/validator/v0/admin/external-party/topology/generate` expects `party_hint`, `public_key`, and `synchronizer`.
 - `POST /api/validator/v0/admin/external-party/topology/submit` expects `public_key` and `signed_topology_txs`.
 - `GET /api/ledger/v2/state/ledger-end` is the correct ledger-end call on this participant.
+- `TransferPreapprovalProposal` is the proposal template to scaffold first; a live submit still depends on the deployed package and its required create arguments.
+- Incoming CCs are better treated as token-transfer instructions, not legacy wallet offers.

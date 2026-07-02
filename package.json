@@ -15,6 +15,9 @@
     "ledger:end": "node src/cli.mjs ledger:end",
     "ledger:submit": "node src/cli.mjs ledger:submit",
     "ledger:acs": "node src/cli.mjs ledger:acs",
+    "ledger:acs-holding": "node src/cli.mjs ledger:acs-holding",
+    "preapproval:create": "node src/cli.mjs preapproval:create",
+    "token:accept": "node src/cli.mjs token:accept",
     "token:factory": "node src/cli.mjs token:factory"
   }
 }

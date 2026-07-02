@@ -1,0 +1,20 @@
+{
+  "userId": "ledger-api-user",
+  "commandId": "preapproval-example",
+  "actAs": ["<partyId>"],
+  "readAs": [],
+  "synchronizerId": "validator",
+  "verboseHashing": false,
+  "packageIdSelectionPreference": [],
+  "commands": [
+    {
+      "CreateCommand": {
+        "templateId": "#splice-wallet:Splice.Wallet.TransferPreapproval:TransferPreapprovalProposal",
+        "createArguments": {
+          "receiver": "<partyId>",
+          "provider": "<providerPartyId>"
+        }
+      }
+    }
+  ]
+}

@@ -9,6 +9,8 @@ I checked the current official Canton docs and your feedback is mostly direction
 - The participant has package bytes that contain `TransferPreapproval`, `Splice.Wallet.TransferPreapproval`, `Holding`, and `TransferInstruction`.
 - The workshop repo shows the useful distinction between `TransferPreapprovalProposal` and the final `TransferPreapproval` state.
 - The repo also confirms that incoming CC can appear as a `Splice.AmuletTransferInstruction:AmuletTransferInstruction`.
+- The live internal-party path for `TransferPreapprovalProposal` succeeds when `actAs` is the allocated party and `synchronizerId` is `global-domain::1220be58c29e65de40bf273be1dc2b266d43a9a002ea5b18955aeef7aac881bb471a`.
+- A `Holding`-only ACS filter with `limit` works cleanly and currently returns an empty set for the allocated party.
 - `v2` is the current JSON Ledger API version on Canton 3.x.
 - `submit-and-wait` requires `commandId`, `userId`, `actAs`, `readAs`, and `commands`.
 - Active contract queries use `activeAtOffset` and can be driven from the ledger end offset.

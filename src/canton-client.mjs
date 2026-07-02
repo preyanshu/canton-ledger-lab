@@ -34,6 +34,20 @@ export class CantonClient {
     });
   }
 
+  async getValidatorUser() {
+    return requestJson(`${this.adminBaseUrl}/v0/validator-user`, {
+      method: "GET",
+      token: this.token
+    });
+  }
+
+  async getDsoPartyId() {
+    return requestJson(`${this.adminBaseUrl}/v0/scan-proxy/dso-party-id`, {
+      method: "GET",
+      token: this.token
+    });
+  }
+
   async generateExternalPartyTopology(payload) {
     return requestJson(`${this.adminBaseUrl}/v0/admin/external-party/topology/generate`, {
       method: "POST",
@@ -120,10 +134,8 @@ export function buildAcsPayload({ activeAtOffset, verbose = false, includeCreate
 
 export function buildHoldingAcsPayload({ activeAtOffset, partyId, interfaceId, verbose = true }) {
   return {
-    verbose,
     activeAtOffset,
-    eventFormat: {
-      verbose,
+    filter: {
       filtersByParty: {
         [partyId]: {
           cumulative: [
@@ -226,6 +238,26 @@ export function buildPreapprovalCreatePayload({
       }
     ]
   };
+}
+
+export function buildPreapprovalSubmitRequest({
+  userId,
+  commandId,
+  partyId,
+  synchronizerId,
+  templateId,
+  createArguments,
+  readAs = []
+}) {
+  return buildPreapprovalCreatePayload({
+    userId,
+    commandId,
+    partyId,
+    synchronizerId,
+    templateId,
+    createArguments,
+    readAs
+  });
 }
 
 export function buildTransferAcceptExercisePayload({

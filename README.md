@@ -5,12 +5,14 @@ A small Canton low-level lab that keeps the API shapes close at hand while leavi
 ## What is in here
 
 - JWT auth against the validator IdP
+- Validator party / DSO lookups
 - Admin user / party allocation helpers
 - Ledger end lookup
 - Ledger API submit-and-wait request helpers
 - ACS query helpers, including a Holding-only filter
 - Admin topology generate / submit helpers for external parties
 - Preapproval proposal request scaffolding
+- Preapproval submit helpers for the live internal-party path
 - Token Standard transfer acceptance / factory request scaffolding
 - A docs-feedback note that separates confirmed facts from assumptions
 
@@ -28,6 +30,7 @@ Set these environment variables for real calls:
 - `CANTON_LEDGER_BASE_URL`
 - `CANTON_ADMIN_BASE_URL`
 - `CANTON_USER_ID`
+- `CANTON_LEDGER_USER_ID`
 - `CANTON_PARTY_HINT`
 - `CANTON_TOPOLOGY_PUBLIC_KEY`
 - `CANTON_TOPOLOGY_SYNCHRONIZER`

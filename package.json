@@ -9,6 +9,8 @@
     "docs": "node src/cli.mjs docs",
     "auth": "node src/cli.mjs auth",
     "admin:user-create": "node src/cli.mjs admin:user-create",
+    "validator:user": "node src/cli.mjs validator:user",
+    "validator:dso": "node src/cli.mjs validator:dso",
     "party:create": "node src/cli.mjs party:create",
     "admin:topology-generate": "node src/cli.mjs admin:topology-generate",
     "admin:topology-submit": "node src/cli.mjs admin:topology-submit",
@@ -17,6 +19,7 @@
     "ledger:acs": "node src/cli.mjs ledger:acs",
     "ledger:acs-holding": "node src/cli.mjs ledger:acs-holding",
     "preapproval:create": "node src/cli.mjs preapproval:create",
+    "preapproval:submit": "node src/cli.mjs preapproval:submit",
     "token:accept": "node src/cli.mjs token:accept",
     "token:factory": "node src/cli.mjs token:factory"
   }

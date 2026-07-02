@@ -7,6 +7,7 @@ import {
   buildFactoryExercisePayload,
   buildGenerateTopologyPayload,
   buildPreapprovalCreatePayload,
+  buildPreapprovalSubmitRequest,
   buildSubmitTopologyPayload,
   buildTransferAcceptExercisePayload,
 } from "./canton-client.mjs";
@@ -61,6 +62,8 @@ async function main() {
       commands: [
         "auth",
         "admin:user-create",
+        "validator:user",
+        "validator:dso",
         "party:create",
         "ledger:end",
         "ledger:submit",
@@ -69,6 +72,7 @@ async function main() {
         "admin:topology-generate",
         "admin:topology-submit",
         "preapproval:create",
+        "preapproval:submit",
         "token:accept",
         "token:factory"
       ],
@@ -104,6 +108,18 @@ async function main() {
       name: flags.name ?? requireEnv("CANTON_PARTY_HINT")
     });
     const result = await client.createAdminUser(payload);
+    printJson(result);
+    return;
+  }
+
+  if (command === "validator:user") {
+    const result = await client.getValidatorUser();
+    printJson(result);
+    return;
+  }
+
+  if (command === "validator:dso") {
+    const result = await client.getDsoPartyId();
     printJson(result);
     return;
   }
@@ -179,6 +195,21 @@ async function main() {
         : []
     });
     printJson(request);
+    return;
+  }
+
+  if (command === "preapproval:submit") {
+    const request = buildPreapprovalSubmitRequest({
+      userId: env("CANTON_LEDGER_USER_ID", "validator-backend@clients"),
+      commandId: flags.commandId ?? `preapproval-${Date.now()}`,
+      partyId: flags.party ?? requireEnv("CANTON_PARTY_ID"),
+      synchronizerId: env("CANTON_SYNCHRONIZER_ID", "global-domain::1220be58c29e65de40bf273be1dc2b266d43a9a002ea5b18955aeef7aac881bb471a"),
+      templateId: env("CANTON_PREAPPROVAL_TEMPLATE_ID", "#splice-wallet:Splice.Wallet.TransferPreapproval:TransferPreapprovalProposal"),
+      createArguments: JSON.parse(requireEnv("CANTON_PREAPPROVAL_CREATE_ARGUMENTS_JSON")),
+      readAs: env("CANTON_READ_AS_JSON") ? JSON.parse(env("CANTON_READ_AS_JSON")) : []
+    });
+    const result = await client.submitAndWait(request);
+    printJson(result);
     return;
   }
 

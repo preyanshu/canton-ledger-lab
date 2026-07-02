@@ -3,7 +3,7 @@
   "commandId": "preapproval-example",
   "actAs": ["<partyId>"],
   "readAs": [],
-  "synchronizerId": "validator",
+  "synchronizerId": "global-domain::1220be58c29e65de40bf273be1dc2b266d43a9a002ea5b18955aeef7aac881bb471a",
   "verboseHashing": false,
   "packageIdSelectionPreference": [],
   "commands": [

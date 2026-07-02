@@ -1,10 +1,12 @@
-export async function requestJson(url, options = {}) {
-  const {
-    method = "GET",
-    headers = {},
-    body,
-    token
-  } = options;
+interface RequestJsonOptions {
+  method?: string;
+  headers?: Record<string, string>;
+  body?: unknown;
+  token?: string;
+}
+
+export async function requestJson(url: string, options: RequestJsonOptions = {}): Promise<unknown> {
+  const { method = "GET", headers = {}, body, token } = options;
 
   const finalHeaders = new Headers(headers);
   if (token) {
@@ -17,11 +19,11 @@ export async function requestJson(url, options = {}) {
   const response = await fetch(url, {
     method,
     headers: finalHeaders,
-    body: body === undefined ? undefined : JSON.stringify(body)
+    body: body === undefined ? undefined : JSON.stringify(body),
   });
 
   const text = await response.text();
-  let parsed = null;
+  let parsed: unknown = null;
   if (text) {
     try {
       parsed = JSON.parse(text);
@@ -31,7 +33,7 @@ export async function requestJson(url, options = {}) {
   }
 
   if (!response.ok) {
-    const error = new Error(`HTTP ${response.status} ${response.statusText}`);
+    const error = new Error(`HTTP ${response.status} ${response.statusText}`) as Error & Record<string, unknown>;
     error.status = response.status;
     error.body = parsed;
     throw error;
@@ -40,6 +42,6 @@ export async function requestJson(url, options = {}) {
   return parsed;
 }
 
-export function printJson(value) {
+export function printJson(value: unknown): void {
   process.stdout.write(`${JSON.stringify(value, null, 2)}\n`);
 }

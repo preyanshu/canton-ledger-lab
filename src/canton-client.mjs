@@ -25,6 +25,30 @@ export class CantonClient {
     });
   }
 
+  async createAdminUser(payload) {
+    return requestJson(`${this.adminBaseUrl}/v0/admin/users`, {
+      method: "POST",
+      token: this.token,
+      body: payload
+    });
+  }
+
+  async generateExternalPartyTopology(payload) {
+    return requestJson(`${this.adminBaseUrl}/v0/admin/external-party/topology/generate`, {
+      method: "POST",
+      token: this.token,
+      body: payload
+    });
+  }
+
+  async submitExternalPartyTopology(payload) {
+    return requestJson(`${this.adminBaseUrl}/v0/admin/external-party/topology/submit`, {
+      method: "POST",
+      token: this.token,
+      body: payload
+    });
+  }
+
   async submitAndWait(payload) {
     return requestJson(`${this.ledgerBaseUrl}/v2/commands/submit-and-wait`, {
       method: "POST",
@@ -35,9 +59,8 @@ export class CantonClient {
 
   async ledgerEnd() {
     return requestJson(`${this.ledgerBaseUrl}/v2/state/ledger-end`, {
-      method: "POST",
-      token: this.token,
-      body: {}
+      method: "GET",
+      token: this.token
     });
   }
 
@@ -91,6 +114,25 @@ export function buildAcsPayload({ activeAtOffset, verbose = false, includeCreate
     },
     verbose,
     activeAtOffset
+  };
+}
+
+export function buildAdminUserPayload({ name }) {
+  return { name };
+}
+
+export function buildGenerateTopologyPayload({ publicKey, partyHint, synchronizer }) {
+  return {
+    public_key: publicKey,
+    party_hint: partyHint,
+    synchronizer
+  };
+}
+
+export function buildSubmitTopologyPayload({ publicKey, signedTopologyTxs }) {
+  return {
+    public_key: publicKey,
+    signed_topology_txs: signedTopologyTxs
   };
 }
 

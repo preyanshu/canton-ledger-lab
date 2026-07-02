@@ -4,6 +4,9 @@ I checked the current official Canton docs and your feedback is mostly direction
 
 ## Confirmed
 
+- `POST /api/validator/v0/admin/users` with `{ "name": "..." }` works on this validator and returns a `party_id`.
+- `GET /api/ledger/v2/state/ledger-end` is the correct ledger-end method.
+- The participant has package bytes that contain `TransferPreapproval`, `Splice.Wallet.TransferPreapproval`, `Holding`, and `TransferInstruction`.
 - `v2` is the current JSON Ledger API version on Canton 3.x.
 - `submit-and-wait` requires `commandId`, `userId`, `actAs`, `readAs`, and `commands`.
 - Active contract queries use `activeAtOffset` and can be driven from the ledger end offset.

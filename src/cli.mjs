@@ -2,8 +2,10 @@ import { fetchAccessToken } from "./auth.mjs";
 import {
   CantonClient,
   buildAcsPayload,
-  buildCreatePartyPayload,
+  buildAdminUserPayload,
   buildFactoryExercisePayload,
+  buildGenerateTopologyPayload,
+  buildSubmitTopologyPayload,
 } from "./canton-client.mjs";
 import { printJson } from "./http.mjs";
 import fs from "node:fs/promises";
@@ -55,10 +57,13 @@ async function main() {
       project: "Touching the Ledger",
       commands: [
         "auth",
+        "admin:user-create",
         "party:create",
         "ledger:end",
         "ledger:submit",
         "ledger:acs",
+        "admin:topology-generate",
+        "admin:topology-submit",
         "token:factory"
       ],
       notes: [
@@ -89,12 +94,31 @@ async function main() {
   });
 
   if (command === "party:create") {
-    const url = env("CANTON_PARTY_CREATE_URL", `${client.ledgerBaseUrl}/v2/parties`);
-    const payload = buildCreatePartyPayload({
-      partyIdHint: flags.hint ?? requireEnv("CANTON_PARTY_HINT"),
-      identityProviderId: env("CANTON_IDENTITY_PROVIDER_ID", "")
+    const payload = buildAdminUserPayload({
+      name: flags.name ?? requireEnv("CANTON_PARTY_HINT")
     });
-    const result = await client.createParty({ url, payload });
+    const result = await client.createAdminUser(payload);
+    printJson(result);
+    return;
+  }
+
+  if (command === "admin:topology-generate") {
+    const payload = buildGenerateTopologyPayload({
+      publicKey: requireEnv("CANTON_TOPOLOGY_PUBLIC_KEY"),
+      partyHint: flags.hint ?? requireEnv("CANTON_PARTY_HINT"),
+      synchronizer: env("CANTON_TOPOLOGY_SYNCHRONIZER", "validator")
+    });
+    const result = await client.generateExternalPartyTopology(payload);
+    printJson(result);
+    return;
+  }
+
+  if (command === "admin:topology-submit") {
+    const request = buildSubmitTopologyPayload({
+      publicKey: requireEnv("CANTON_TOPOLOGY_PUBLIC_KEY"),
+      signedTopologyTxs: JSON.parse(requireEnv("CANTON_SIGNED_TOPOLOGY_TXS_JSON"))
+    });
+    const result = await client.submitExternalPartyTopology(request);
     printJson(result);
     return;
   }

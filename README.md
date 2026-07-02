@@ -5,10 +5,11 @@ A small Canton low-level lab that keeps the API shapes close at hand while leavi
 ## What is in here
 
 - JWT auth against the validator IdP
-- Party creation helpers
+- Admin user / party allocation helpers
 - Ledger end lookup
 - Ledger API submit-and-wait request helpers
 - ACS query helpers
+- Admin topology generate / submit helpers
 - Token Standard factory request scaffolding
 - A docs-feedback note that separates confirmed facts from assumptions
 
@@ -27,6 +28,9 @@ Set these environment variables for real calls:
 - `CANTON_ADMIN_BASE_URL`
 - `CANTON_USER_ID`
 - `CANTON_PARTY_HINT`
+- `CANTON_TOPOLOGY_PUBLIC_KEY`
+- `CANTON_TOPOLOGY_SYNCHRONIZER`
+- `CANTON_SIGNED_TOPOLOGY_TXS_JSON`
 - `CANTON_ACTIVE_AT_OFFSET`
 - `CANTON_FACTORY_CONTRACT_ID`
 - `CANTON_FACTORY_TEMPLATE_ID`
@@ -37,3 +41,10 @@ Set these environment variables for real calls:
 ## Notes
 
 This project is intentionally conservative. The validator-specific admin path for party allocation and the exact preapproval contract shape can vary by deployment, so the CLI lets you supply those values instead of hardcoding the lab into one node shape.
+
+Live validator notes discovered while wiring the flow:
+
+- `POST /api/validator/v0/admin/users` accepts `{ "name": "..." }` and returns the created `party_id`.
+- `POST /api/validator/v0/admin/external-party/topology/generate` expects `party_hint`, `public_key`, and `synchronizer`.
+- `POST /api/validator/v0/admin/external-party/topology/submit` expects `public_key` and `signed_topology_txs`.
+- `GET /api/ledger/v2/state/ledger-end` is the correct ledger-end call on this participant.
